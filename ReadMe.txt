@@ -1,83 +1,44 @@
-# Corsi Block Tapping – aplicație web pentru evaluare cognitivă
+Corsi Block Tapping – Web Cognitive Assessment
 
-Proiectul implementează în format digital testul Corsi Block Tapping, folosit frecvent în neuropsihologie pentru evaluarea memoriei vizuo-spațiale și a funcțiilor executive. Aplicația a fost realizată în cadrul practicii la ICI București și are rolul de a oferi o variantă modernă, accesibilă și ușor de extins a testului clasic.
+Acest proiect implementează o versiune web a testului Corsi Block Tapping, utilizat în mod frecvent pentru evaluarea memoriei vizuo-spațiale și a funcțiilor executive. Aplicația este dezvoltată ca prototip pentru activități de cercetare și permite atât testarea individuală, cât și colectarea de date în studii experimentale.
 
-Am urmărit să reproduc cât mai fidel logica testului standard, dar și să profit de avantajele mediului web: generare automată a secvențelor, înregistrare completă a răspunsurilor și a timpilor de reacție, precum și generarea unor statistici și grafice care ajută la interpretarea rezultatelor.
+Funcționalități principale
+– Prezentarea secvențelor de blocuri în mod forward și backward
+– Oprire automată după două erori consecutive
+– Calcul automat pentru: span Corsi forward/backward, acuratețe globală, timp mediu de reacție
+– Dashboard cu grafice interactive (Chart.js)
+– Salvarea rezultatelor în data/scores.csv
+– Generarea unei interpretări euristice bazate pe patternuri clinice raportate în literatură
 
-
-## Funcționalități
-- Afișarea secvențelor în modurile **forward** și **backward**  
-- Creșterea automată a dificultății în funcție de răspunsuri  
-- Oprire după două greșeli consecutive (criteriu standard în Corsi)  
-- Înregistrarea fiecărei probe: secvență, răspuns, corectitudine, timp de reacție  
-- Dashboard cu:
-  - span forward și backward  
-  - acuratețe globală  
-  - timp de reacție mediu  
-  - tabele + grafice (Chart.js)  
-- Export automat în **CSV** pentru analize suplimentare
-
-
-## De ce este util acest test în format digital
-
-Versiunea web permite un control mai bun asupra condițiilor de prezentare și o colectare mult mai precisă a timpilor de reacție, lucru important mai ales în contextul evaluării pacienților cu tulburări neurocognitive.  
-Datele colectate pot fi analizate ulterior pentru a observa pattern-uri precum variabilitatea răspunsurilor, diferențele între modurile forward/backward sau evoluția span-ului în timp.
-
-
-## Tehnologii folosite
-- **Python (Flask)** – backend, generarea secvențelor și API-urile aplicației  
-- **HTML, CSS, JavaScript** – interfața și logica interactivă  
-- **Chart.js** – generarea graficelor  
-- **CSV** – format de export pentru datele testului
-
-
-## Cum se rulează aplicația
-
-1. Instalați dependențele:
-In terminal: 
-pip install flask
-
-
-2. Rulați aplicația:
-
-In terminal:
-python app.py
-
-
-3. Deschideți browserul și accesați:
-
-http://127.0.0.1:5000/
-
-
-## Structura proiectului
-
-
-/static
-    script.js      – logica interactivă a testului
-    style.css      – stilizarea interfeței
-/templates
-    index.html     – structura paginii
-/data
-    scores.csv     – fișierul cu rezultatele (generat automat)
-app.py             – backend Flask
+Structura proiectului
+/static – script.js și style.css
+/templates – index.html
+/data – scores.csv (generat automat)
+app.py – backend Flask
 README.txt
 
+Instalare și rulare
 
+1. Instalați dependințele:
+   pip install -r requirements.txt
 
-## Datele generate
+2. Rulați aplicația:
+   python app.py
 
-Fiecare probă este salvată în format CSV și conține:
+3. Deschideți în browser:
+   [http://127.0.0.1:5000/](http://127.0.0.1:5000/)
 
-* numărul probei
-* modul (forward/backward)
-* lungimea secvenței
-* corect/greșit
-* timpul de reacție
-* secvența prezentată
-* răspunsul utilizatorului
+Requirements
+Flask==3.0.0
+itsdangerous==2.1.2
+Jinja2==3.1.2
+Werkzeug==3.0.1
 
-Acest format permite prelucrarea ulterioară în Python, Excel, R etc.
+Tehnologii utilizate
+– Python + Flask (backend)
+– HTML / CSS / JavaScript (frontend)
+– Chart.js pentru grafice
+– CSV storage pentru rezultatele brute
 
-## Notă
-
-Proiectul are scop experimental și educațional. Interpretările din aplicație sunt orientative și nu pot fi folosite ca instrument de diagnostic clinic.
+Mențiuni
+Acest prototip este realizat pentru activități de practică și cercetare în cadrul unui institut. Interpretările generate sunt orientative și nu substituie o evaluare clinică realizată de un specialist.
