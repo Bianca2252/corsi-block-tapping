@@ -1,0 +1,520 @@
+/* Reset minimal pentru a avea un comportament predictibil al layout-ului */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #b9dfff 0%, #e6f2ff 40%, #f7fbff 100%);
+  color: #0f172a;
+  min-height: 100vh;
+}
+
+/* PAGINA + HEADER – container central și bară de sus cu branding */
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 22px 22px 30px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #f97316, #facc15);
+  box-shadow: 0 0 20px rgba(248, 181, 0, 0.9);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+.header-right .tag {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* LAYOUT GENERAL: două carduri principale, unul pentru test și unul pentru analiză */
+
+.main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 16px 32px rgba(12, 74, 110, 0.22);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.card-game {
+  background: radial-gradient(circle at top, #fdfdfd 0%, #f2fbff 45%, #e2f0ff 100%);
+}
+
+.card-analytics {
+  background: radial-gradient(circle at top, #ffffff 0%, #f4f8ff 55%, #e9f1ff 100%);
+}
+
+.card-header {
+  margin-bottom: 10px;
+}
+
+.card-header-center {
+  text-align: center;
+}
+
+.card-header h1,
+.card-header h2 {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+  color: #0f172a;
+}
+
+.card-header p {
+  font-size: 0.86rem;
+  color: #4b5563;
+}
+
+/* ZONĂ STIMULI – centrul vizual al testului (grila Corsi) */
+
+.stimulus-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.stimulus-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stimulus-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9ca3af;
+}
+
+.grid-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 96px);
+  grid-template-rows: repeat(3, 96px);
+  gap: 14px;
+  padding: 20px;
+  border-radius: 30px;
+  background: radial-gradient(circle at top, #e0f2ff 0%, #c4ddff 45%, #b0d4ff 100%);
+  box-shadow: 0 18px 32px rgba(37, 99, 235, 0.45);
+}
+
+/* BLOCURI – blocuri neutre, fără culori diferite, pentru a nu influența atenția vizuală */
+
+.block {
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 650;
+  color: #1f2933;
+  font-size: 1.2rem;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.13s ease,
+    opacity 0.1s ease,
+    color 0.13s ease;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.25);
+}
+
+/* Blocuri neutre (standard clinical Corsi) – suprascriu fundalul pentru un look mai "clinic" */
+.block {
+  background: #f5f7fa;     /* alb-gri foarte deschis, fără culoare diferențiată între blocuri */
+  color: #1f2937;          /* gri închis pentru cifre */
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+}
+
+/* Highlight când se aprinde blocul (stimulus) */
+.block.active {
+  background: radial-gradient(circle at 30% 20%, #22c55e, #16a34a);
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 16px 30px rgba(22, 163, 74, 0.5);
+}
+
+.block.disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+}
+
+.block:hover:not(.disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.32);
+}
+
+/* dublu .active – efect similar, păstrat pentru intensitatea highlight-ului */
+.block.active {
+  background: radial-gradient(circle at 30% 20%, #22c55e, #16a34a);
+  color: #f9fafb;
+  transform: scale(1.08);
+  box-shadow: 0 16px 30px rgba(22, 163, 74, 0.9);
+}
+
+/* CONTROL – panoul din partea de jos a cardului de joc */
+
+.control-shell {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 16px;
+  align-items: flex-start;
+}
+
+.control-left {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.hint {
+  font-size: 0.76rem;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+/* toggles pentru selectarea modului de testare (forward/backward) */
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #e5efff;
+}
+
+.segmented-option {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: #475569;
+  transition: background 0.12s ease, color 0.12s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.segmented-option.active {
+  background: #2563eb;
+  color: #f9fafb;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgba(37, 99, 235, 0.65);
+}
+
+.buttons-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* BUTTONS – stil general pentru butoanele principale */
+
+.btn {
+  border-radius: 999px;
+  border: none;
+  padding: 8px 15px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #f9fafb;
+  box-shadow: 0 12px 22px rgba(34, 197, 94, 0.6);
+}
+
+.btn.primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(34, 197, 94, 0.75);
+}
+
+.btn.secondary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #f9fafb;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.55);
+}
+
+.btn.secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(37, 99, 235, 0.7);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #1f2937;
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: #eef2ff;
+}
+
+.btn.outline {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #111827;
+}
+
+.btn.outline:hover:not(:disabled) {
+  background: #f3f4ff;
+}
+
+/* STATUS –  informații despre probă, lungime, număr răspunsuri, mod */
+
+.status-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.status-pill {
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid #e5e7eb;
+}
+
+.status-pill span {
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.status-pill strong {
+  font-size: 0.86rem;
+  color: #111827;
+}
+
+.feedback {
+  min-height: 22px;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.feedback.correct {
+  color: #15803d;
+}
+
+.feedback.wrong {
+  color: #b91c1c;
+}
+
+/* ANALYTICS – zona de dashboard cu metrici și grafice */
+
+.analytics-top {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.metric {
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f9fafb, #eef2ff);
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 14px rgba(148, 163, 184, 0.5);
+}
+
+.metric-label {
+  font-size: 0.74rem;
+  color: #9ca3af;
+}
+
+.metric-value {
+  font-size: 1rem;
+  font-weight: 650;
+  color: #0f172a;
+}
+
+.analytics-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.chart-card {
+  border-radius: 16px;
+  background: #f9fafb;
+  padding: 8px 10px 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 14px rgba(148, 163, 184, 0.45);
+}
+
+.chart-title {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+canvas {
+  width: 100% !important;
+  height: 210px !important;
+}
+
+/* INTERPRETARE & DETALII – text explicativ + tabel cu date */
+
+.interpretation {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #e0f2fe;
+  font-size: 0.8rem;
+  color: #0f172a;
+  border: 1px solid #bae6fd;
+}
+
+.details {
+  margin-top: 10px;
+  max-height: 210px;
+  overflow: auto;
+}
+
+.details table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.details th,
+.details td {
+  border: 1px solid #e5e7eb;
+  padding: 4px 6px;
+  text-align: center;
+}
+
+.details th {
+  background: #f3f4f6;
+}
+
+/* FOOTER – mic disclaimer de cercetare */
+
+.footer {
+  margin-top: 18px;
+  font-size: 0.75rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+code {
+  background: #e5e7eb;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* RESPONSIVE – adaptări pentru ecrane mai înguste */
+
+@media (max-width: 900px) {
+  .control-shell {
+    flex-direction: column;
+  }
+  .status-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .analytics-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

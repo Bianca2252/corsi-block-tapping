@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Corsi Block Tapping Test</title>
+  <!-- stilul principal al aplicației -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Chart.js pentru graficele din dashboard -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="page">
+    <!-- Header simplu cu branding de tip "lab de cercetare" -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div class="brand-text">
+          <span class="brand-title">COGNITIVE LAB</span>
+          <span class="brand-subtitle">Corsi Block Tapping Assessment</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="tag">RESEARCH PROTOTYPE</span>
+      </div>
+    </header>
+
+    <main class="main-column">
+      <!-- CARD JOC: zona unde se desfășoară efectiv testul Corsi -->
+      <section class="card card-game">
+        <div class="card-header card-header-center">
+          <h1>Corsi Block Tapping Test</h1>
+          <p>
+            Test pentru evaluarea memoriei vizuo-spațiale și a controlului executiv.
+            Urmărește secvența blocurilor care se aprind și reproduce-o în ordinea corectă.
+          </p>
+        </div>
+
+        <!-- Zonă stimuli: grila cu blocurile 3x3 -->
+        <div class="stimulus-row">
+          <div class="stimulus-shell">
+            <div class="stimulus-title">ZONĂ STIMULI</div>
+            <div class="grid-wrapper">
+              <div id="grid" class="grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panou control: alegere mod (forward/backward), pornire/oprire test, status curent -->
+        <div class="control-shell">
+          <div class="control-left">
+            <div class="control-group">
+              <label>Mod de testare</label>
+              <div class="segmented">
+                <button class="segmented-option active" id="mode-forward">Forward</button>
+                <button class="segmented-option" id="mode-backward">Backward</button>
+              </div>
+              <p class="hint">
+                Forward: repetă secvența în aceeași ordine. Backward: repetă secvența în ordine inversă.
+              </p>
+            </div>
+
+            <div class="buttons-row">
+              <button id="start-btn" class="btn primary">Pornire test</button>
+              <button id="end-btn" class="btn ghost" disabled>Termină sesiunea</button>
+            </div>
+          </div>
+
+          <div class="control-right">
+            <!-- mici "pill-uri" cu informații de stare: numărul probei, lungimea curentă, număr răspunsuri, mod -->
+            <div class="status-row">
+              <div class="status-pill">
+                <span>Proba</span>
+                <strong id="trial-label">-</strong>
+              </div>
+              <div class="status-pill">
+                <span>Lungime curentă</span>
+                <strong id="length-label">-</strong>
+              </div>
+              <div class="status-pill">
+                <span>Răspunsuri</span>
+                <strong id="count-label">0</strong>
+              </div>
+              <div class="status-pill">
+                <span>Mod</span>
+                <strong id="mode-label">Forward</strong>
+              </div>
+            </div>
+            <div id="feedback" class="feedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD ANALITIC: dashboard cu scoruri, grafice și interpretare -->
+      <section class="card card-analytics">
+        <div class="card-header card-header-center">
+          <h2>Dashboard cognitiv</h2>
+          <p>Performanță agregată pe sesiune: span Corsi, acuratețe și dinamica timpilor de reacție.</p>
+        </div>
+
+        <!-- indicatori numerici principali -->
+        <div class="analytics-top">
+          <div class="metric">
+            <span class="metric-label">Span forward</span>
+            <span class="metric-value" id="span-forward">-</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Span backward</span>
+            <span class="metric-value" id="span-backward">-</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Acuratețe globală</span>
+            <span class="metric-value" id="accuracy-global">-</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">RT mediu (ms)</span>
+            <span class="metric-value" id="rt-mean">-</span>
+          </div>
+        </div>
+
+        <!-- acțiuni: calcul scor + descărcare CSV -->
+        <div class="analytics-actions">
+          <button id="results-btn" class="btn secondary" type="button">
+              Calculează scor + grafice
+          </button>
+
+          <button id="download-btn" class="btn outline" type="button" disabled>
+              Descarcă CSV
+          </button>
+        </div>
+
+        <!-- graficele generate cu Chart.js -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-title">Scor pe parcursul probelor</div>
+            <canvas id="scoreChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Acuratețe / lungime + mod</div>
+            <canvas id="accuracyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- interpretare textuală + tabel cu detalii -->
+        <div class="interpretation" id="interpretation">Nu există date încă.</div>
+
+        <div class="details" id="details"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Datele de probă sunt salvate în <code>data/scores.csv</code>. Acest instrument este un prototip de cercetare
+      și nu substituie o evaluare clinică formală.
+    </footer>
+  </div>
+
+  <!-- logica aplicației (front-end) -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
